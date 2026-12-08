@@ -491,12 +491,10 @@ CREATE TABLE loyalty_cards
 CREATE TABLE audit_logs (
 	id SERIAL PRIMARY KEY,
 	table_name VARCHAR(24) NOT NULL,
-	record_id INTEGER,
 	action VARCHAR NOT NULL CHECK (action IN ('INSERT', 'UPDATE', 'DELETE')),
 	employee_id INTEGER REFERENCES employees(id),
 	old_value JSONB,
 	new_value JSONB,
-	changed_by INTEGER REFERENCES employees(id),
 	changed_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );
 
